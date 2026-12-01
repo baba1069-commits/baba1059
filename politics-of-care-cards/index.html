@@ -1,0 +1,225 @@
+<title>Politics of Care Cards</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a stack of index cards on a cool desk; each card = one thing to say or check in class */
+:root{
+  --desk:#e9eef0; --card:#fbfcfc; --ink:#17262b; --muted:#56676d; --rule:#cfd9dc;
+  --teal:#0f6b6e; --teal-soft:#d6ebea; --gold:#b9821a; --gold-soft:#f6ead0; --rose:#a2413b; --rose-soft:#f5dfdc;
+  --f-display:"Bricolage Grotesque","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#0f1719; --card:#172226; --ink:#e3ecee; --muted:#9aaeb3; --rule:#2b3a3f;
+  --teal:#5cc4c2; --teal-soft:#173a3b; --gold:#e3b456; --gold-soft:#3a2f17; --rose:#e48b82; --rose-soft:#3e2220; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#0f1719; --card:#172226; --ink:#e3ecee; --muted:#9aaeb3; --rule:#2b3a3f;
+  --teal:#5cc4c2; --teal-soft:#173a3b; --gold:#e3b456; --gold-soft:#3a2f17; --rose:#e48b82; --rose-soft:#3e2220; color-scheme:dark}
+body{background:var(--desk);color:var(--ink);font:15px/1.6 var(--f-body)}
+.wrap{max-width:860px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+header{display:grid;gap:8px;padding-bottom:6px}
+.eyebrow{font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+h1{font:800 clamp(30px,6vw,46px)/1.05 var(--f-display);margin:0;text-wrap:balance}
+h1 small{display:block;font-weight:600;font-size:.5em;color:var(--muted);margin-top:6px}
+.lede{color:var(--muted);max-width:65ch;margin:0}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{font:500 12px/1 var(--f-mono);color:var(--ink);text-decoration:none;border:1px solid var(--rule);background:var(--card);padding:7px 9px;border-radius:999px}
+nav a:hover,nav a:focus-visible{border-color:var(--teal);color:var(--teal);outline:none}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:18px 18px 16px;display:grid;gap:10px;min-width:0;scroll-margin-top:12px}
+.card-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tag{font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:3px;background:var(--teal-soft);color:var(--teal)}
+.tag.gold{background:var(--gold-soft);color:var(--gold)} .tag.rose{background:var(--rose-soft);color:var(--rose)}
+h2{font:700 20px/1.25 var(--f-display);margin:0;text-wrap:balance}
+h3{font:600 15px/1.3 var(--f-body);margin:6px 0 0}
+p{margin:0}
+.en{color:var(--muted);font-size:14px}
+.say{border-left:3px solid var(--teal);padding:2px 0 2px 12px;display:grid;gap:4px}
+.say .en{color:var(--ink);font-style:italic}
+ul,ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.box{border:1px solid var(--rule);border-radius:4px;padding:12px;display:grid;gap:6px;min-width:0}
+.box b{font-family:var(--f-display)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font:500 11px/1.3 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+td:first-child{font-weight:600;white-space:nowrap}
+.pg{font:500 12px/1 var(--f-mono);color:var(--gold);white-space:nowrap}
+.note{font-size:13px;color:var(--muted)}
+.warn{background:var(--rose-soft);color:var(--ink);border-radius:4px;padding:10px 12px;font-size:14px}
+.ref{font-size:13.5px;padding-left:2em;text-indent:-2em}
+.copy{justify-self:start;font:500 12px/1 var(--f-mono);border:1px solid var(--teal);color:var(--teal);background:transparent;padding:7px 10px;border-radius:4px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+footer{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:no-preference){nav a{transition:border-color .15s,color .15s}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">ECL4111 · Jiecheng Yang · 课堂提示卡 / Class prompt cards</div>
+  <h1>The Politics of Care<small>关怀政治：从 Woodly 演讲到我的新移民家庭研究</small></h1>
+  <p class="lede">材料：Deva Woodly 在 NSSR 夏季系列讲座的演讲转写（约 2020 年）；Woodly, Brown 等（2021）<i>Contemporary Political Theory</i> “The politics of care” 交叉讨论（Critical Exchange），共 36 页，页码按期刊页 890–925 标注。学术路径依据 0118 伦理申请稿。</p>
+  <nav aria-label="卡片目录">
+    <a href="#open">30 秒开场</a><a href="#woodly">Woodly 四问</a><a href="#cpt">CPT 四问</a><a href="#authors">五位作者</a><a href="#terms">术语</a><a href="#link">连到我的研究</a><a href="#critique">批判</a><a href="#lines">发言句</a><a href="#ask">提问</a><a href="#errata">转写勘误</a><a href="#refs">APA 7</a><a href="#method">读法</a>
+  </nav>
+</header>
+
+<section class="card" id="open">
+  <div class="card-head"><span class="tag">Card 1</span><h2>30 秒开场 / 30-second opener</h2></div>
+  <div class="say">
+    <p>Woodly 认为，关怀不只是个人美德，而是一种治理：社会应当安排好谁负责关怀、资源流向哪里。我的研究问的正是这一点：一间多伦多托育中心把三项家庭支持资源告诉新移民家长之后，这份“关怀”有没有真正到达家庭手里，哪里被卡住了。</p>
+    <p class="en">“Woodly argues that care is not only a personal virtue but a task of governance: deciding who is responsible for care and where resources go. My study asks exactly that at one Toronto child care centre: when the centre tells newcomer parents about fee subsidy, EarlyON and settlement services, does that care actually reach families, and where does it get stuck?”</p>
+  </div>
+  <button class="copy" type="button" data-copy="open">复制英文 / Copy English</button>
+</section>
+
+<section class="card" id="woodly">
+  <div class="card-head"><span class="tag">Card 2</span><h2>预读四问：Woodly 演讲</h2></div>
+  <div class="grid2">
+    <div class="box"><b>1 · 想解决什么问题？</b><p>压迫造成的伤害不只是分配不公或权利缺失，还有身体与心理的创伤。政治应如何回应这种伤害？</p><p class="en">Oppression harms bodies and minds, not only distribution or rights. What should politics do about that?</p></div>
+    <div class="box"><b>2 · 为什么重要？</b><p>2020 年疫情与 George Floyd 事件后的抗议，让“利润还是生命”的选择变得非常直接。她认为个人化的 wellness 话语把治愈社会问题的责任推给了个人。</p><p class="en">COVID-19 made the choice between profit and life explicit. Wellness talk puts the burden of healing social ills on individuals.</p></div>
+    <div class="box"><b>3 · 以前怎么处理？</b><p>自由主义的权利框架和人权宣言：先界定抽象权利，再推到具体个案。Tronto 的 <i>Caring Democracy</i> 以公民身份和民主为理由来论证关怀。</p><p class="en">Liberal rights frameworks move from abstract principle to case; Tronto grounds care in citizenship and democracy.</p></div>
+    <div class="box"><b>4 · 她改变了什么？</b><p>“People simply matter”：关怀不需要中间理由，不必先证明权利或公民身份。论证从人的生活经验出发，走向政策。她把这称为 radical Black feminist pragmatism：激进的想象加上务实的步骤，例如先讨论预算。</p><p class="en">No intermediary justification. Start from lived experience, move to policy. Radical imagination plus pragmatic steps, such as budget reallocation.</p></div>
+  </div>
+  <h3>关怀政治的六个要素（演讲原列）</h3>
+  <ol>
+    <li>承认创伤，致力于疗愈（healing justice，源自 disability justice）</li>
+    <li>相互依存是物质事实，不只是一种伦理理想 / interdependence as plain fact</li>
+    <li>unapologetic Blackness：拒绝 respectability politics，以最边缘者为中心</li>
+    <li>捍卫 Black joy</li>
+    <li>坚持问责 / accountability，即相互依存的另一面</li>
+    <li>废除主义视角：着重修复而非惩罚 / repair over punishment</li>
+  </ol>
+  <p class="note">Q&amp;A 要点：社会运动是民主自我更新的必需（引 Weber）；社区控制与国家责任是“生产性张力”（参与式预算）；与 capabilities approach 有亲缘，但不从权利出发；她认为关怀政治与作为整体秩序的资本主义“probably not”相容。</p>
+</section>
+
+<section class="card" id="cpt">
+  <div class="card-head"><span class="tag">Card 3</span><h2>预读四问：CPT 2021 交叉讨论</h2></div>
+  <div class="grid2">
+    <div class="box"><b>1 · 问题</b><p>要让关怀成为一种重新安排生活、关系与治理的伦理和政治实践，需要什么条件？</p><p class="en">What would it take for care to be an ethic and political practice that reorients living, relating and governing? <span class="pg">p. 891</span></p></div>
+    <div class="box"><b>2 · 为什么重要</b><p>疫情让关怀变得可见，但照护工作者依然低薪、缺乏保障。社会口头上称赞关怀，实际上却贬低它。</p><p class="en">Care became visible, yet care workers remain “among the lowest paid, least protected workers.” <span class="pg">p. 895</span></p></div>
+    <div class="box"><b>3 · 旧路径</b><p>自由主义把关怀看作一种有限资源，在自主的个人之间分配，或者把它看作女性天生的美德。</p><p class="en">Liberal approach: care as “a finite resource to be distributed among autonomous individuals,” or a “necessarily feminine virtue.” <span class="pg">p. 891</span></p></div>
+    <div class="box"><b>4 · 改变</b><p>把关怀作为方法：系统地分析、规划和行动，矛头指向种族资本主义、顺性别异性恋父权制、监狱国家和殖民的当下，并通过社运、互助、共有等实践“预演”另一种世界。</p><p class="en">Care as method, aimed at racial capitalism, cisheteropatriarchy, the carceral state and the colonial present; prefigurative politics. <span class="pg">pp. 891–893</span></p></div>
+  </div>
+</section>
+
+<section class="card" id="authors">
+  <div class="card-head"><span class="tag">Card 4</span><h2>五位作者速查 / Who argues what</h2></div>
+  <p class="note">作者署名在每节<b>末尾</b>。引用时要看清楚下一节标题之前的署名，不要张冠李戴。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>作者 · 页码</th><th>核心论点</th><th>和我研究的接口</th></tr></thead>
+    <tbody>
+      <tr><td>Brown &amp; Woodly<br><span class="pg">pp. 890–895</span></td><td>导言：关怀是伦理，也是政治实践；关怀是一种方法，已经内在于当下的运动之中。</td><td>给我的研究提供一个“敏感化视角”，不是要套用的理论框架。</td></tr>
+      <tr><td>Mara Marin<br><span class="pg">pp. 895–899</span></td><td>“menial/spiritual split”：照护被分成“脏活”和“精神性的养育”两部分，形成照护工作的种族分工，从而贬低所有照护劳动。</td><td><b>最贴近 ECE。</b>托育被描述为“支持家长就业”，而不是承认 ECE 的劳动价值。我作为 RECE，本身也身处这种分工之中。</td></tr>
+      <tr><td>Shatema Threadcraft<br><span class="pg">pp. 900–904</span></td><td>大规模监禁是公共关怀的集体失败，“a society that distributes violence and not care” <span class="pg">p. 901</span>；社会运动通过讲述自己的故事争取承认；但讲述本身会加重幸存者的负担 <span class="pg">p. 904</span>。</td><td>访谈也是一种讲述。我的研究要尽量减轻讲述的负担：可以跳题、可以停止，并做成员核对。研究子问题 2“表达需求的机会”与“承认”直接对应。</td></tr>
+      <tr><td>Christopher Paul Harris<br><span class="pg">pp. 905–910</span></td><td>“the only horizon of an ethics of care is a world undone” <span class="pg">p. 905</span>；问题“not a matter of ignorance but design” <span class="pg">p. 909</span>；警惕“pantomime of care”，即以关怀之名行控制之实 <span class="pg">p. 907</span>。</td><td>提醒我：资源“不被使用”可能是制度设计的结果，而不是家长“不知道”。这与 0118 把“选择不用”和“被阻挡而不用”分开编码一致。</td></tr>
+      <tr><td>Jasmine Syedullah<br><span class="pg">pp. 910–915</span></td><td>以 Audre Lorde 的“confrontation teaching”为起点，主张从“不知道”出发的教学；引 Kaba：“healed is not a destination” <span class="pg">p. 913</span>。</td><td>对应我的反思日志，以及我作为教育者的位置性。课堂也是实践关怀的空间。</td></tr>
+      <tr><td>Miriam Ticktin<br><span class="pg">pp. 916–921</span></td><td>批判自由主义关怀：“Welfare excludes non-citizens”，人道主义区分值得与不值得帮助的人 <span class="pg">p. 916</span>；提出 decolonial feminist commons，以社区冰箱为例：不需要说明理由，也不需要证明自己“值得” <span class="pg">p. 920</span>。</td><td><b>最贴近三项资源。</b>托育费补贴需要报税、审核资格；EarlyON 免费、不设门槛；安置服务的资格常与身份类别挂钩。0118 不问移民身份，正是在拒绝“值得帮助”的分级。</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="card" id="terms">
+  <div class="card-head"><span class="tag">Card 5</span><h2>术语卡 / Key terms</h2></div>
+  <div class="grid2">
+    <div class="box"><b>structural care 结构性关怀</b><p>通过社会行动来医治社会造成的伤害，而不是把疗愈的责任交给个人。</p><p class="en">Healing social ills through social action. (Woodly; cited by Ticktin, p. 916)</p></div>
+    <div class="box"><b>healing justice 疗愈正义</b><p>压迫造成的伤害超出分配层面，回应它需要个人和政治两方面的关怀行动。</p><p class="en">Harm beyond the distributional; personal and political action toward care.</p></div>
+    <div class="box"><b>interdependence 相互依存</b><p>是物质事实，不是伦理愿景。托育本身就是一个例子。</p><p class="en">A material fact, not an aspiration.</p></div>
+    <div class="box"><b>social reproduction 社会再生产</b><p>日常生活中和代际之间创造并维持人的活动。</p><p class="en">Activities that create and sustain people daily and across generations (Glenn, via Marin, p. 896).</p></div>
+    <div class="box"><b>menial / spiritual split</b><p>把照护拆成“体力脏活”和“精神养育”，再按种族分工。</p><p class="en">Ideology dividing care into “dirty” and “nurturant” tasks (Marin, p. 896).</p></div>
+    <div class="box"><b>public care 公共关怀</b><p>与“分配暴力”相对，由社会集体承担的关怀。</p><p class="en">Collective provision instead of punishment (Threadcraft).</p></div>
+    <div class="box"><b>pantomime of care 关怀的表演</b><p>以“保护”为名，限制或控制弱势群体。</p><p class="en">Care rhetoric used to justify domination (Harris, p. 907).</p></div>
+    <div class="box"><b>deservingness 值得性</b><p>“值得帮助”的道德分级，是自由主义关怀的门槛。</p><p class="en">Moral sorting of deserving and undeserving (Ticktin, p. 916).</p></div>
+    <div class="box"><b>non-innocent care 非无辜的关怀</b><p>关怀不追求纯洁，要承认并处理其中的冲突与暴力。</p><p class="en">Care that admits mess and conflict (Ticktin, p. 918).</p></div>
+    <div class="box"><b>prefigurative politics 预演政治</b><p>现在就以未来想要的方式行事。</p><p class="en">“Practice being now the type of community we want in the future” (Mitchell, quoted by Woodly).</p></div>
+  </div>
+</section>
+
+<section class="card" id="link">
+  <div class="card-head"><span class="tag gold">Card 6</span><h2>连到我的研究 / Linking to my study</h2></div>
+  <p class="note">依据 0118：多伦多一间托育中心、4 位近五年抵达的新移民家长，研究费用补贴、EarlyON 和安置服务三项资源；采用质性描述设计和语义层面的反思性主题分析。</p>
+  <div class="tbl"><table>
+    <thead><tr><th>材料中的概念</th><th>0118 里对应的设计</th><th>课堂可以说</th></tr></thead>
+    <tbody>
+      <tr><td>从生活经验到政策（Woodly）</td><td>质性描述，尽量贴近参与者原话（Sandelowski）；8h 提出对教育者的启示</td><td>“My design starts from parents’ accounts, then moves to what educators can change.”</td></tr>
+      <tr><td>结构而非个人（Woodly）</td><td>子问题 1：什么在帮助或限制家庭</td><td>“I code barriers as features of the system, not as parents’ deficits.”</td></tr>
+      <tr><td>ignorance vs design（Harris）</td><td>Q5：把“选择不用”与“被阻挡”分开编码；Toronto 2025 计划指出报税是申请补贴的门槛</td><td>“Non-use is not always a knowledge gap; sometimes the eligibility process is the barrier.”</td></tr>
+      <tr><td>deservingness（Ticktin）</td><td>不问移民身份、收入、原籍国</td><td>“I do not sort families by status, so the study does not repeat the deservingness test.”</td></tr>
+      <tr><td>讲述的负担（Threadcraft）</td><td>可以跳题或停止、两周内撤回、成员核对、提供社区支持清单</td><td>“Telling one’s story has a cost; my protocol lets parents control how much they share.”</td></tr>
+      <tr><td>照护劳动被贬低（Marin）</td><td>研究者是 RECE；中心作为家庭的第一个接触点（Massing et al., 2020）</td><td>“Educators do information and referral work that is rarely counted as care work.”</td></tr>
+      <tr><td>不知道的位置（Syedullah）</td><td>反思日志；排除有先前专业关系的家庭</td><td>“My reflexive journal is where I record what I don’t know about these families.”</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="card" id="critique">
+  <div class="card-head"><span class="tag rose">Card 7</span><h2>批判卡 / Critical limits</h2></div>
+  <ul>
+    <li><b>语境迁移：</b>两份材料以美国的反黑人种族主义和监狱国家为中心。加拿大有自己的殖民当下和儿童福利议题。直接搬用需要谨慎。<span class="en">US-centred; transfer to Ontario needs care.</span></li>
+    <li><b>研究规模不对称：</b>材料主张“undo the world”，而我的研究是课程项目、最低风险、4 位家长。应把关怀政治当作敏感化视角，而不是让数据去证明一套激进理论。<span class="en">Use it as a sensitizing lens; don’t overclaim.</span></li>
+    <li><b>“新移民”不是单一群体：</b>0118 也明确说明这一点。材料中的“Black / people-on-the-move”与我的参与者不能直接等同。</li>
+    <li><b>一个真实的张力：</b>作为 RECE，我有向儿童保护机构报告的法定义务。依 Harris 和 Threadcraft 的视角，这类机制本身也可能带有控制性。这项法定义务不会改变；我能做的是在信息信里写清楚，并同时提供支持资源。<span class="en">Duty to report stays; transparency is how I practise care within it.</span></li>
+    <li><b>Woodly 的“资本主义不相容”</b>是她的立场，不是共识。课堂上要标明这是作者观点。</li>
+  </ul>
+</section>
+
+<section class="card" id="lines">
+  <div class="card-head"><span class="tag">Card 8</span><h2>发言句型 / Ready-to-say lines</h2></div>
+  <div class="say"><p>同意并延伸：Ticktin 的社区冰箱不需要证明“值得”，这让我想到 EarlyON 和补贴的差别。</p><p class="en">“Building on Ticktin’s community fridges, which ask no proof of deservingness, I see a contrast between EarlyON’s open drop-in and the fee subsidy’s eligibility checks.”</p></div>
+  <div class="say"><p>温和质疑：关怀政治能否用在一个最低风险的课程研究里？</p><p class="en">“I wonder how far a politics of ‘undoing the world’ can guide a minimal-risk course study. For me it works best as a lens for what to notice, not a claim to prove.”</p></div>
+  <div class="say"><p>连接 ECE：Marin 的论点在托育领域很具体。</p><p class="en">“Marin’s point is very concrete in child care: we praise early years care while ECE wages and retention remain contested.”</p></div>
+  <div class="say"><p>研究伦理：Threadcraft 提醒我们，讲故事是有代价的。</p><p class="en">“Threadcraft reminds us storytelling can burden the teller, so consent, skipping questions and member checking are part of care, not just compliance.”</p></div>
+</section>
+
+<section class="card" id="ask">
+  <div class="card-head"><span class="tag">Card 9</span><h2>可以提的问题 / Questions to ask</h2></div>
+  <ol>
+    <li>托育中心既是关怀者，又可能是把关者。怎样区分“转介”和“筛选”？<span class="en">When does referral become gatekeeping?</span></li>
+    <li>如果资源本身设有资格门槛，教育者的关怀能做到哪一步？<span class="en">What can educators do inside an eligibility system they don’t control?</span></li>
+    <li>研究访谈怎样避免成为另一种“要你证明自己”的场景？<span class="en">How do interviews avoid becoming another test of deservingness?</span></li>
+    <li>给教授：可以把 politics of care 作为讨论部分的诠释视角，而不放进研究问题吗？<span class="en">For the professor: can this be an interpretive lens in the discussion rather than the framework?</span></li>
+  </ol>
+</section>
+
+<section class="card" id="errata">
+  <div class="card-head"><span class="tag rose">Card 10</span><h2>转写勘误 / Transcript errors to avoid quoting</h2></div>
+  <p class="note">YouTube 自动转写有错。下面几处如果照抄进作业会出错。</p>
+  <ul>
+    <li>“Joan Toronto” → <b>Joan Tronto</b>（<i>Caring Democracy</i>, 2013）</li>
+    <li>“Miriame Kaba / Miriam Kaba” → <b>Mariame Kaba</b></li>
+    <li>“grotesquely huge cultural system” → 依上下文应为 <b>carceral system</b></li>
+    <li>“bequeathed disability to matter” → 依上下文应为 <b>the ability to matter</b></li>
+    <li>书名 “Black Lives Matter and the Democratic Necessity of Social Movements” 当时尚未出版，后以 <i>Reckoning</i>（Oxford, 2021）出版，<b>请核对</b>。</li>
+  </ul>
+</section>
+
+<section class="card" id="refs">
+  <div class="card-head"><span class="tag">Card 11</span><h2>APA 7 参考文献</h2></div>
+  <p class="ref">Woodly, D., Brown, R. H., Marin, M., Threadcraft, S., Harris, C. P., Syedullah, J., &amp; Ticktin, M. (2021). The politics of care. <i>Contemporary Political Theory, 20</i>(4), 890–925. https://doi.org/10.1057/s41296-021-00515-8</p>
+  <p class="ref">The New School for Social Research. (2020). <i>The politics of care</i> [Video]. YouTube. https://www.youtube.com/watch?v=ih6F6N9pg-A</p>
+  <p class="note">视频条目的频道名、标题和年份是根据转写内容推断的，提交前请在 YouTube 页面上核对。引用交叉讨论中的单节时，正文写节作者，例如 (Marin, in Woodly et al., 2021, p. 896)，具体格式请按教授要求。</p>
+</section>
+
+<section class="card" id="method">
+  <div class="card-head"><span class="tag gold">Card 12</span><h2>这次的读法 / How I read these</h2></div>
+  <p>借用视频里的流程：<b>预读四问 → 精读 → 追问 → 批判 → 结构化</b>。AI 只用来帮助梳理结构；观点、页码和引文都要回到原文核对。</p>
+  <p class="en">Pre-read with four questions, close-read, follow up, critique, then structure. AI helped organize; every claim and page number is checked against the PDF.</p>
+  <div class="warn">学术诚信：沿用 0118 的 AI 声明方式写明 AI 的用途。研究数据分析不使用 AI（0118 §8g），这张卡只用于阅读和课堂准备。</div>
+</section>
+
+<footer>依据材料：上传的演讲转写、CPT 2021 PDF（36 页）、0118 伦理申请稿。“1319” 文件未收到，学术路径按 0118 整理。</footer>
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var en=document.querySelector('#'+btn.dataset.copy+' .say .en');
+    var text=en?en.textContent.trim():'';
+    var done=function(){btn.textContent='已复制 / Copied';setTimeout(function(){btn.textContent='复制英文 / Copy English'},1600)};
+    try{navigator.clipboard.writeText(text).then(done,function(){sel(en)})}catch(e){sel(en)}
+  });
+});
+function sel(el){if(!el)return;var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+</script>
