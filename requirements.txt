@@ -1,0 +1,2 @@
+# PPT Master dependencies (full list lives inside the skill)
+-r .claude/skills/ppt-master/requirements.txt
