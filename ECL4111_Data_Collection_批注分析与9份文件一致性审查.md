@@ -347,3 +347,71 @@ FINAL：*"follow the confidentiality terms in the current Participant Informatio
 ---
 
 *本报告依据评分表、带批注的 Assignment 4 原稿和 9 份 FINAL 文件逐一对照写成。文中给出的英文改写均可直接粘贴，粘贴前请核对是否与课程样本 LOI 的措辞一致。*
+
+---
+
+## 8. 第二轮更新（2026-12-10）：新增 Recruitment Materials 的审查
+
+### 8.1 这次上传的文件里，哪些有变化
+| 文件 | 和上一轮相比 |
+|---|---|
+| 01 Ethics Application | **文字完全相同**（逐行比对过），没有改动 |
+| 02 Recruitment Flyer (PDF) | **文件完全相同**（逐字节比对过） |
+| 03 TCPS2 证书 | 完全相同 |
+| 04 Letter of Information | **文字完全相同** |
+| **02 Recruitment Materials (Word)** | **新增**，共 6 个部分 + 整页 flyer |
+
+所以第 3–5 节里关于 01、04、06 的问题仍然有效。**严重问题 3.1（Consent Form 的撤回措辞）和 3.2（没有资格确认）都还没改**，因为 06 Consent Form 这次没有重新上传。
+
+### 8.2 3.3 已基本解决 ✅
+新文件包含 Centre Permission Request、家长邀请信（含 centre supervisor 转发说明）、Consent 沟通邮件、排期邀请、确认邮件、一次性提醒、Week 4 结束通知和整页 flyer，与 Ethics 8e 所述内容基本一致。邀请信中有可点击的 LOI 链接和 Consent Form 链接，也解决了 5.10 中"flyer 只有二维码"的问题（前提是通过邮件转发）。而且是 Word 格式，符合 Ethics 清单的要求。
+
+### 8.3 Recruitment Materials 里新发现的问题
+
+**🟠 1. Week 4 结束通知里写了 "screening record"，但现在已经没有筛查环节**
+> 原文：*"your recruitment contact details and any **screening record** are being deleted"*
+
+删掉 eligibility call 之后，就不存在 screening record 了；这些人实际留下的是 **consent record**（Consent Form 收集了姓名、邮箱和签名）。改为：
+> *"…your contact details and consent record are being deleted from my study files."*
+
+同时要和第 4.1 节保持一致：在 Ethics 9c 和 LOI 中写明"未被访谈者的 consent record 在 Week 4 结束时删除"。
+
+**🟠 2. 缺少第 5、6 位的候补通知（waitlist email）**
+现在的流程是：第 5、6 位已经签了同意书，却一直收不到任何消息，直到 Week 4 结束才被告知"不会安排访谈"。这对参与者不够尊重，也和第 5.4 节建议的流程不一致。建议在第 4 部分之后新增：
+> *Subject: Thank You — You Are on the Study Waitlist*
+> *Dear [Name], thank you for completing the Consent Form. All four interview places are currently filled. I will contact you only if a place becomes available before the end of Week 4 [insert date]. If no place becomes available, I will email you and delete your contact details and consent record. You do not need to do anything, and you may withdraw at any time by emailing me. Sincerely, Jiecheng Yang*
+
+参与者看不懂课程的周次，所有**发给家长的文字**都应把 "Week 4" 换成具体日期（如 February 5, 2027）。
+
+**🟡 3. 邀请信和提醒邮件的主题行写了 "($25 Gift Card)"**
+把酬金放进邮件主题会让人觉得礼卡是吸引参与的卖点。TCPS 2 Article 3.2 关注的是"不当诱导"，很多 REB 不建议在主题行突出酬金。建议主题改为：*"Research Study Invitation — Newcomer Families and Child Care Support Resources"*，正文中的礼卡说明保留。
+
+**🟡 4. 邀请信缺少 REB 信息**
+家长看到的第一份文件就是这封邀请信，建议在结尾前加一句：
+> *"This study has been reviewed by the George Brown Polytechnic Research Ethics Board (REB File #[to be added]). Questions about your rights as a participant: researchethics@georgebrown.ca."*
+
+**🟡 5. 确认邮件（第 5 部分）关于礼卡的说法少了"撤回"**
+> 原文：*"…regardless of whether you skip questions or end early."*
+
+LOI、Ethics 和 Consent Form 都写了"撤回后也保留礼卡"，这里应补上：*"…regardless of whether you skip questions, end early or withdraw."*
+另外，可以在确认邮件中提醒对方在 Consent Form 里做过的录音选择："*You chose [audio recording / detailed notes only]; you can change this choice at the start of the interview.*"
+
+**🟡 6. Centre Permission Request 可以再补充 3 点**
+- **招募时间**：*"The invitation would be shared during [dates of Weeks 1–2, January 2027]."*
+- **不需要 centre 提供任何资料**：*"I will not request family names, contact details or records from the centre."*（Ethics Q5 已有这项承诺，许可信中应同样写明。）
+- **书面许可的形式**：现在是"回复这封邮件即视为许可"。REB 通常更希望看到明确的许可声明，可以附一句让对方直接回复：*"I, [name], [title] of [centre], give permission for the invitation and flyer to be shared with families at the centre as described above."*
+
+**🟡 7. 研究名称不统一**
+Recruitment Materials 中写作 "the Newcomer Families and Child Care Support Resources study"，而正式题目是 "Newcomer Families' Access to and Use of Child Care Support Resources in Toronto"。可以在第一次出现时写全称，之后再用简称。
+
+**🟡 8. LOI 托管在 Google Docs**
+链接以 `/view` 结尾，是只读的 ✅。请用**未登录的浏览器**测试一次，确认：(a) 能打开；(b) 不需要申请权限；(c) 文档没有开启评论功能。同时测试 flyer 上的二维码是否指向同一个链接。
+
+### 8.4 更新后的优先级清单
+- [ ] 🔴 06 Consent Form：撤回措辞（3.1）、资格确认题（3.2）、REB 联系方式（5.8）——**这次没有更新，仍然是最重要的修改**
+- [ ] 🔴 核实 placement 叙述（4.2）
+- [ ] 🟠 Recruitment Materials：把 "screening record" 改为 "consent record"，并新增 waitlist email
+- [ ] 🟠 01 Ethics 与 04 LOI：统一联系方式和 consent record 的删除规则（4.1）
+- [ ] 🟠 05 Instrument：补回题型、改写 Opening script 和"家长投诉 centre"的处理（4.4、4.5、5.3）
+- [ ] 🟡 Recruitment Materials：主题行去掉 $25、补 REB 信息、确认邮件补"撤回"、许可信补充三点
+- [ ] 🟡 在未登录的浏览器中测试 LOI 链接、Consent 链接和二维码
